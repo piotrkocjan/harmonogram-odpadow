@@ -27,6 +27,7 @@ header{background:var(--deep);color:#fff;position:relative;overflow:hidden;paddi
 header .in{position:relative}
 .trees{position:absolute;left:0;bottom:0;width:100%;height:290px;overflow:visible}
 #top{display:flex;align-items:center;gap:clamp(10px,2vw,20px);margin-top:6px}
+#place{font-size:14px;color:#b9d3c8;margin-bottom:12px}
 #lead{font:700 clamp(25px,3.4vw,34px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;color:#d5e8df}
 #badge{flex:none;font-weight:600;font-size:18px;line-height:1.3;border-radius:99px;padding:5px 14px;background:#43cf7c;color:#0b2019}#badge.d2{background:var(--sun)}#badge.d1{background:#ff9838}#badge.d0{background:#d3202b;color:#fff}#when{font-size:clamp(32px,9.2vw,76px)}
 #foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:0 20px;margin-top:26px}
@@ -78,6 +79,7 @@ i.m{display:inline-block;width:14px;height:14px;border-radius:4px;flex:none;box-
 #msg{min-height:26px;font-size:16px}
 .note{color:var(--soft);font-size:15px;margin-top:16px;max-width:68ch}
 footer{background:var(--fill)}footer .two{align-items:start}
+#src{margin-top:24px;font-size:16px}footer #src a{font:inherit;font-weight:600;white-space:normal}
 footer a{color:inherit;font:700 32px "Barlow Condensed",sans-serif;white-space:nowrap}
 @media(max-width:640px){.two{grid-template-columns:1fr}.next ul{grid-template-columns:1fr}.next li{display:grid;grid-template-columns:142px 1fr;gap:0 10px;align-items:baseline}.next b{white-space:nowrap;font:600 16px/1.5 Barlow,system-ui,sans-serif}.next li{font-size:16px}.next h2{font-size:22px;margin-bottom:10px}.next small{font-size:14px}#eachl{grid-template-columns:1fr;font-size:16px;margin-top:10px}#eachl li{min-height:0}#past{width:100%}h2{font-size:28px}h3{font-size:21px}
 .head{flex-wrap:nowrap;gap:8px}.head h2{font-size:clamp(22px,7vw,28px);white-space:nowrap}.seg{flex:none}.seg button{padding:6px 12px}#sum{font-size:16px;margin-top:16px}
@@ -95,10 +97,10 @@ footer a{color:inherit;font:700 32px "Barlow Condensed",sans-serif;white-space:n
 </style></head><body>
 <header class="band">
 <svg class="trees" viewBox="0 0 1200 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="far" transform="translate(0 -46)" fill="#174d40"></g><g id="near" transform="translate(0 -46)" fill="#0b3129"></g><path d="M0 192q300-14 600-4t600-2v84H0z" fill="#0b3129"/></svg>
-<div class="in"><p id="lead">Najbliższy odbiór</p><div id="top"><h1 id="when"></h1><p id="badge" hidden></p></div><p id="odd" hidden></p><p id="gap" hidden></p><p id="done" hidden></p>
+<div class="in"><p id="place">Barchów · Kaliska · Pogorzelec</p><p id="lead">Najbliższy odbiór</p><div id="top"><h1 id="when"></h1><p id="badge" hidden></p></div><p id="odd" hidden></p><p id="gap" hidden></p><p id="done" hidden></p>
 <div id="foot"><div id="bins"></div><p id="sub"></p></div></div></header>
 <section class="band next" id="nextbox"><div class="in"><h2>Kolejne odbiory</h2><ul id="next"></ul></div></section>
-<section class="band" id="each"><div class="in"><h2>Kiedy następnym razem?</h2><ul id="eachl"></ul></div></section>
+<section class="band" id="each"><div class="in"><h2>Kiedy odbiorą poszczególne odpady?</h2><ul id="eachl"></ul></div></section>
 <main>
 <section class="band"><div class="in">
 <div class="head"><h2>Cały rok 2027</h2><div class="seg" role="group" aria-label="Widok"><button id="v-list">Lista</button><button id="v-cal">Kalendarz</button></div></div>
@@ -117,6 +119,7 @@ footer a{color:inherit;font:700 32px "Barlow Condensed",sans-serif;white-space:n
 <footer class="band"><div class="in"><h2>Nie odebrali? Zadzwoń</h2><div class="two" style="margin-top:18px">
 <div><a href="tel:+48296424066">29 642-40-66</a><p>Zmieszane, segregowane, wielkogabaryty, elektroodpady, opony. RDF, oddział Wyszków.</p></div>
 <div><a href="tel:+48609112922">609 112 922</a><p>Bioodpady i tekstylia. PGO Zielonka Sp. z o.o.</p></div></div>
+<p id="src">Źródło: <a href="harmonogram-2027.jpg">oryginalny harmonogram Gminy Łochów (JPG)</a><br>Ostatnia weryfikacja: <time datetime="2026-12-28">28.12.2026</time></p>
 <p class="note">Harmonogram dla rejonu II: Barchów, Kaliska, Pogorzelec. Zleceniodawca: Gmina Łochów. Wykonawca: konsorcjum RDF PSZOK Wyszków Sp. z o.o. i RDF Sp. z o.o., ul. Kołobrzeska 5, 07-410 Ostrołęka, tel. 29 769-18-00. Strona nieoficjalna, przepisana z harmonogramu na 2027 rok. Ewentualnych późniejszych zmian gminy tu nie widać.</p></div></footer>
 <div id="tip" popover="manual" aria-hidden="true"></div>
 <script>
@@ -160,10 +163,12 @@ const svg=c=>`<svg viewBox="0 0 120 160" aria-hidden="true"><ellipse cx="64" cy=
 // Dopisek przy rzadkich frakcjach: co najmniej 60 dni przerwy albo ostatni odbiór w roku
 const RARE='STEWO';
 const after=(k,n)=>{const a=ALL.filter(e=>e.k.includes(k)),x=a.find(e=>e.n>n);return!RARE.includes(k)?'':a.length===1?'jedyny odbiór w roku':!x?'ostatni odbiór w 2027':x.n-n>=60?`potem dopiero ${x.d} ${GEN[x.m-1]}`:''};
+// Im dalszy termin, tym ważniejsza data, a mniej ważne odliczanie
+const far=(e,n)=>{const d=`${e.d} ${GEN[e.m-1]}`,[a,b]=n<=14?[cap(inDays(n)),`${SH[wd(e.n)]}, ${d}`]:n<=90?[d,inDays(n)]:[d,DAY[wd(e.n)]];return`${a}<small>${b}</small>`};
 function when(){
  const t=today(),a=Object.keys(F).map(k=>({k,e:ALL.find(e=>e.n>=from()&&e.k.includes(k))})).sort((x,y)=>(x.e?.n??1e9)-(y.e?.n??1e9));
  $('each').hidden=!a[0].e;
- $('eachl').innerHTML=a.map(({k,e})=>{const g=e?after(k,e.n):'';return`<li>${mark(k)}<b>${F[k][0]}</b><span>${e?`${cap(inDays(e.n-t))}<small>${SH[wd(e.n)]}, ${e.d} ${GEN[e.m-1]}</small>`:'<small>już nie w 2027</small>'}</span>${g?`<em>${cap(g)}</em>`:''}</li>`}).join('');
+ $('eachl').innerHTML=a.map(({k,e})=>{const g=e?after(k,e.n):'';return`<li>${mark(k)}<b>${F[k][0]}</b><span>${e?far(e,e.n-t):'<small>już nie w 2027</small>'}</span>${g?`<em>${cap(g)}</em>`:''}</li>`}).join('');
 }
 function hero(){
  const t=today(),up=ALL.filter(e=>e.n>=from()),e=up[0],now=hour()>=15&&ALL.find(e=>e.n===t);
