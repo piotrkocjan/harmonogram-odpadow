@@ -91,6 +91,7 @@ footer a{color:inherit;font:700 32px "Barlow Condensed",sans-serif;white-space:n
 .bar [aria-pressed=true]::after{content:"";width:7px;height:13px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 6px 0 auto}
 .row{grid-template-columns:54px 1fr;font-size:16px}.row time{font-size:20px}.row time small{font-size:14px}footer a{font-size:24px}.next small{grid-column:2}#bins div{font-size:15px;padding-bottom:10px}#sub{padding-bottom:14px}#sub span{display:inline}}
 @media(max-width:350px){.next li{grid-template-columns:1fr}.next small{grid-column:1}}
+@media(min-width:900px){body{zoom:1.1}}
 </style></head><body>
 <header class="band">
 <svg class="trees" viewBox="0 0 1200 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="far" transform="translate(0 -46)" fill="#174d40"></g><g id="near" transform="translate(0 -46)" fill="#0b3129"></g><path d="M0 192q300-14 600-4t600-2v84H0z" fill="#0b3129"/></svg>
@@ -226,7 +227,10 @@ $('pick').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fbtn').getAttri
 $('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on=k==='all'?[]:on.includes(k)?on.filter(x=>x!==k):Object.keys(F).filter(x=>x===k||on.includes(x));if(on.length===8)on=[];year();if(k==='all')menu(false);else $('filters').querySelector(`[data-k=${k}]`).focus()};
 // Dymek w kalendarzu: najechanie, fokus z klawiatury albo stuknięcie
 const tip=$('tip');let src=null,wait;
-const place=()=>{if(!src)return;const b=src.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(b.left+b.width/2-w/2,document.documentElement.clientWidth-w-8))+'px';tip.style.top=(b.top-h-8<8?b.bottom+8:b.top-h-8)+'px'};
+const place=()=>{if(!src)return;const at=(x,y)=>{tip.style.left=x+'px';tip.style.top=y+'px';return tip.getBoundingClientRect()};
+ // z = skala strony (na desktopie body ma zoom), mierzona, bo przeglądarki liczą ją różnie
+ const o=at(0,0),z=(at(100,0).left-o.left)/100||1,b=src.getBoundingClientRect(),w=o.width,h=o.height;
+ at(Math.max(8,Math.min(b.left+b.width/2-w/2,innerWidth-w-24))/z,(b.top-h-8<8?b.bottom+8:b.top-h-8)/z)};
 const hide=()=>{clearTimeout(wait);src?.classList.remove('open');src=null;if(tip.matches(':popover-open'))tip.hidePopover()};
 const show=b=>{clearTimeout(wait);if(src===b)return;hide();const e=shown().find(x=>x.n===+b.dataset.n);if(!e)return;src=b;b.classList.add('open');tip.innerHTML=`<b>${cap(DAY[wd(e.n)])}, ${e.d} ${GEN[e.m-1]}</b>${e.k.map(k=>`<span>${mark(k)}${F[k][0]}</span>`).join('')}`;tip.showPopover();place()};
 const later=()=>{clearTimeout(wait);wait=setTimeout(hide,150)};
