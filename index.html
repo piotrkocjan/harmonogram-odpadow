@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<title>Odbiór odpadów 2027</title>
+<meta name="description" content="Kiedy wystawić odpady: gmina Łochów, rejon II (Barchów, Kaliska, Pogorzelec). Najbliższy odbiór, kalendarz na 2027 rok i przypomnienia do telefonu.">
+<link rel="canonical" href="https://piotrkocjan.github.io/harmonogram-odpadow/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Odbiór odpadów 2027"><meta property="og:description" content="Barchów, Kaliska, Pogorzelec: najbliższy odbiór, kalendarz i przypomnienia.">
+<meta property="og:url" content="https://piotrkocjan.github.io/harmonogram-odpadow/"><meta property="og:image" content="https://piotrkocjan.github.io/harmonogram-odpadow/podglad.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="ikona-192.png"><link rel="apple-touch-icon" href="ikona-180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Odpady"><meta name="theme-color" content="#0f3d33">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1815);--ink:light-dark(#11231e,#eef5f1);--soft:light-dark(#50625c,#a9bbb4);--line:light-dark(#d3ddd8,#2a3d37);--fill:light-dark(#edf3ef,#152722);--red:light-dark(#c4161c,#ff8b86);--deep:#0f3d33;--sun:#ffd02b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;font-weight:700;text-wrap:balance}
+h2{font-size:36px}h3{font-size:25px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button,select{font:inherit;font-size:16px;color:inherit;min-height:44px;border-radius:8px}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #11231e}
+[hidden]{display:none!important}
+header{background:var(--deep);color:#fff;position:relative;overflow:hidden;padding-bottom:0!important}
+header .in{position:relative}
+.trees{position:absolute;left:0;bottom:0;width:100%;height:290px;overflow:visible}
+#top{display:flex;align-items:center;gap:clamp(10px,2vw,20px);margin-top:6px}
+#lead{font:700 clamp(25px,3.4vw,34px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;color:#d5e8df}
+#badge{flex:none;font-weight:600;font-size:18px;line-height:1.3;border-radius:99px;padding:5px 14px;background:#43cf7c;color:#0b2019}#badge.d2{background:var(--sun)}#badge.d1{background:#ff9838}#badge.d0{background:#d3202b;color:#fff}#when{font-size:clamp(32px,9.2vw,76px)}
+#foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:0 20px;margin-top:26px}
+#sub{font-size:11px;line-height:1.35;color:#d5e8df;margin-left:auto;padding-bottom:18px;text-align:right}#sub span{display:block}
+#bins:empty{display:none}#bins:empty+#sub{margin-left:0;text-align:left}
+#odd{display:inline-block;border:1.5px solid var(--sun);color:var(--sun);font-weight:600;border-radius:6px;padding:4px 10px;margin-top:12px}
+#bins{--g:clamp(6px,2vw,22px);display:flex;gap:var(--g);width:min(100%,calc(var(--n)*(160px + var(--g))));align-items:end}
+#bins div{flex:0 1 160px;padding:0 0 18px;text-align:center;font-size:16px;font-weight:600;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:10px;align-self:stretch;justify-content:start}
+#bins svg{width:100%;max-height:200px;display:block}
+.next{padding-block:clamp(32px,4vw,48px) 0}.next .in{border:1.5px solid var(--line);border-radius:12px;padding:20px clamp(16px,2.5vw,28px) 22px}.next h2{font-size:28px;margin-bottom:14px}.next li div{display:flex;flex-wrap:wrap;gap:0 12px}.next li span{display:inline-flex;align-items:center;gap:6px}.next small{display:block;font-size:15px;color:var(--soft)}
+.next ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px}
+.next b{display:block;font:700 23px/1.15 "Barlow Condensed",sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.bar button,.seg button{border:1.5px solid var(--line);background:none;padding:6px 14px;display:flex;align-items:center;gap:8px;font-weight:500}
+#gap,#done{font-size:15px;color:#d5e8df;margin-top:10px}#gap{font-weight:600;color:var(--sun)}
+#each{padding-bottom:0}#eachl{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:14px}
+#eachl li{display:grid;grid-template-columns:14px 1fr auto;gap:0 10px;align-items:center;align-content:center;border-top:1px solid var(--line);padding:9px 0;min-height:64px;line-height:1.35}
+#eachl b{font-weight:500}#eachl span{text-align:right;font-weight:600}#eachl small{display:block;font-weight:400;font-size:14px;color:var(--soft)}#eachl li:has(em) span{grid-row:1/3;grid-column:3}#eachl li:has(em) i{grid-row:1/3}#eachl em{grid-column:2;grid-row:2;font-style:normal;font-size:14px;color:var(--soft)}
+#past{border:1.5px solid var(--line);background:none;padding:6px 14px;margin-top:20px;font-weight:500}
+#sum{font-size:20px;font-weight:500;margin-top:20px}
+.bar [aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.seg{display:flex}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#fbtn{display:none}
+i.m{display:inline-block;width:14px;height:14px;border-radius:4px;flex:none;box-shadow:0 0 0 1px #0003}
+#year{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:36px 40px;margin-top:30px}
+.row{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line);align-items:center}
+#year h3{margin-bottom:10px}
+.row time{font:700 27px/1 "Barlow Condensed",sans-serif}.row time small{font:500 15px Barlow,sans-serif;color:var(--soft);margin-left:4px}
+.row time.odd small{background:var(--sun);color:#11231e;border-radius:4px;padding:1px 4px}
+.row span{display:inline-flex;align-items:center;gap:6px;margin-right:12px}
+.past{opacity:.5}.is-next{background:var(--fill);box-shadow:-10px 0 0 var(--fill),10px 0 0 var(--fill)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.grid>*{min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:16px;line-height:1}
+.grid .wd{min-height:26px;color:var(--soft);font-size:14px}
+.grid button{border:0;background:var(--fill);font-weight:600;padding:2px}
+.grid button:hover,.grid button.open{box-shadow:inset 0 0 0 2px var(--ink)}.grid button.nx{background:var(--ink);color:var(--bg)}
+.grid .hol{color:var(--red)}.grid .now{outline:2px solid var(--ink);border-radius:8px}
+.grid div div{display:flex}.dots{display:flex;gap:2px}.dots i.m{width:10px;height:10px;border-radius:3px}
+#tip{position:fixed;inset:auto;margin:0;border:0;border-radius:10px;padding:10px 14px;background:var(--ink);color:var(--bg);font-size:15px;line-height:1.4;box-shadow:0 6px 20px #0006;width:max-content;max-width:min(260px,calc(100vw - 16px))}
+#tip b{display:block;margin-bottom:4px}#tip span{display:flex;align-items:center;gap:8px}
+.cal{background:var(--deep);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;align-items:center}
+.cal p{margin-top:10px;max-width:34em}
+.cal label{display:block;font-weight:500;margin-bottom:6px}
+.cal select{width:100%;background:#fff;color:#11231e;border:0;padding:0 12px}
+.go{background:var(--sun);color:#11231e;border:0;font-weight:600;padding:10px 20px;margin-top:12px;width:100%}
+#msg{min-height:26px;font-size:16px}
+.note{color:var(--soft);font-size:15px;margin-top:16px;max-width:68ch}
+footer{background:var(--fill)}footer .two{align-items:start}
+footer a{color:inherit;font:700 32px "Barlow Condensed",sans-serif;white-space:nowrap}
+@media(max-width:640px){.two{grid-template-columns:1fr}.next ul{grid-template-columns:1fr}.next li{display:grid;grid-template-columns:142px 1fr;gap:0 10px;align-items:baseline}.next b{white-space:nowrap;font:600 16px/1.5 Barlow,system-ui,sans-serif}.next li{font-size:16px}.next h2{font-size:22px;margin-bottom:10px}.next small{font-size:14px}#eachl{grid-template-columns:1fr;font-size:16px;margin-top:10px}#eachl li{min-height:0}#past{width:100%}h2{font-size:28px}h3{font-size:21px}
+.head{flex-wrap:nowrap;gap:8px}.head h2{font-size:clamp(22px,7vw,28px);white-space:nowrap}.seg{flex:none}.seg button{padding:6px 12px}#sum{font-size:16px;margin-top:16px}
+#pick{position:relative;margin-top:14px}
+#fbtn{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--line);background:none;padding:8px 14px;font-weight:500;text-align:left}
+#flab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#fbtn svg{flex:none}#fbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#fbtn[aria-expanded=false]+.bar{display:none}
+.bar{position:absolute;z-index:2;top:calc(100% + 6px);left:0;right:0;margin:0;flex-direction:column;gap:0;padding:6px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);box-shadow:0 10px 30px #0005}
+.bar button{border:0;border-radius:6px;padding:8px 10px;gap:10px;text-align:left}
+.bar [aria-pressed=true]{background:var(--fill);color:var(--ink)}
+.bar [aria-pressed=true]::after{content:"";width:7px;height:13px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 6px 0 auto}
+.row{grid-template-columns:54px 1fr;font-size:16px}.row time{font-size:20px}.row time small{font-size:14px}footer a{font-size:24px}.next small{grid-column:2}#bins div{font-size:15px;padding-bottom:10px}#sub{padding-bottom:14px}#sub span{display:inline}}
+@media(max-width:350px){.next li{grid-template-columns:1fr}.next small{grid-column:1}}
+</style></head><body>
+<header class="band">
+<svg class="trees" viewBox="0 0 1200 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="far" transform="translate(0 -46)" fill="#174d40"></g><g id="near" transform="translate(0 -46)" fill="#0b3129"></g><path d="M0 192q300-14 600-4t600-2v84H0z" fill="#0b3129"/></svg>
+<div class="in"><p id="lead">Najbliższy odbiór</p><div id="top"><h1 id="when"></h1><p id="badge" hidden></p></div><p id="odd" hidden></p><p id="gap" hidden></p><p id="done" hidden></p>
+<div id="foot"><div id="bins"></div><p id="sub"></p></div></div></header>
+<section class="band next" id="nextbox"><div class="in"><h2>Kolejne odbiory</h2><ul id="next"></ul></div></section>
+<section class="band" id="each"><div class="in"><h2>Kiedy następnym razem?</h2><ul id="eachl"></ul></div></section>
+<main>
+<section class="band"><div class="in">
+<div class="head"><h2>Cały rok 2027</h2><div class="seg" role="group" aria-label="Widok"><button id="v-list">Lista</button><button id="v-cal">Kalendarz</button></div></div>
+<div id="pick"><button id="fbtn" aria-expanded="false" aria-controls="filters"><span id="flab"></span><svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="m1 1 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="bar" id="filters" role="group" aria-label="Pokaż frakcje"></div></div>
+<p id="sum" role="status" hidden></p>
+<button id="past" aria-controls="year" hidden></button>
+<div id="year"></div>
+<p class="note">Odbiory zwykle wypadają we wtorek. Inne dni tygodnia są na liście zaznaczone na żółto.</p>
+</div></section>
+<section class="band cal"><div class="in two"><div><h2>Niech telefon pamięta za Ciebie</h2>
+<p>Pobierz plik i otwórz go na telefonie albo zaimportuj w Kalendarzu Google. Dostaniesz wpis na każdy odbiór frakcji wybranych w filtrze powyżej.</p><p id="scope"></p></div>
+<div><label for="rem">Kiedy przypomnieć</label><select id="rem"><option value="-1,18">Dzień wcześniej o 18:00</option><option value="-1,20" selected>Dzień wcześniej o 20:00</option><option value="-1,21">Dzień wcześniej o 21:00</option><option value="0,6">W dniu odbioru o 6:00</option></select>
+<button class="go" id="ics">Pobierz przypomnienia</button><p id="msg" role="status"></p></div></div></section>
+</main>
+<footer class="band"><div class="in"><h2>Nie odebrali? Zadzwoń</h2><div class="two" style="margin-top:18px">
+<div><a href="tel:+48296424066">29 642-40-66</a><p>Zmieszane, segregowane, wielkogabaryty, elektroodpady, opony. RDF, oddział Wyszków.</p></div>
+<div><a href="tel:+48609112922">609 112 922</a><p>Bioodpady i tekstylia. PGO Zielonka Sp. z o.o.</p></div></div>
+<p class="note">Harmonogram dla rejonu II: Barchów, Kaliska, Pogorzelec. Zleceniodawca: Gmina Łochów. Wykonawca: konsorcjum RDF PSZOK Wyszków Sp. z o.o. i RDF Sp. z o.o., ul. Kołobrzeska 5, 07-410 Ostrołęka, tel. 29 769-18-00. Strona nieoficjalna, przepisana z harmonogramu na 2027 rok. Ewentualnych późniejszych zmian gminy tu nie widać.</p></div></footer>
+<div id="tip" popover="manual" aria-hidden="true"></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Z zmieszane, B bio, P tworzywa+papier, S szkło, T tekstylia, E elektro, W wielkogabaryty, O opony
+const PLAN=`1:5ZB 19ZB 26P|2:2ZB 9S 16ZBP|3:1T 2ZB 9P 16ZB 30ZB|4:6P 13ZB 27ZB|5:10S 11ZB 18P 25ZB|6:3T 8ZB 15P 22ZB|7:6ZBP 13Z 20ZB 27Z|8:2S 3ZBP 10Z 17ZB 24Z 31ZB|9:7P 8T 14ZB 28ZB|10:5P 12ZB 25EO 26ZBW|11:3PS 8Z 9B 23ZB|12:6T 7ZBP 21ZB`;
+const F={Z:['Zmieszane','#8d9699'],B:['Bio','#a0693a'],P:['Papier i plastik','linear-gradient(135deg,#ffd02b 50%,#2f7de1 50%)'],S:['Szkło','#2eb457'],T:['Tekstylia','#ff9c5b'],E:['Elektroodpady','#a98be0'],W:['Wielkogabaryty','#a98be0'],O:['Opony','#a98be0']};
+const BINS={Z:[['Zmieszane','#8d9699']],B:[['Bio','#a0693a']],P:[['Tworzywa sztuczne','#ffd02b'],['Papier','#2f7de1']],S:[['Szkło','#2eb457']],T:[['Tekstylia','#ff9c5b']],E:[['Elektro- odpady','#a98be0']],W:[['Wielko- gabaryty','#a98be0']],O:[['Opony','#a98be0']]};
+const MON='Styczeń Luty Marzec Kwiecień Maj Czerwiec Lipiec Sierpień Wrzesień Październik Listopad Grudzień'.split(' ');
+const GEN='stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia'.split(' ');
+const DAY='niedziela poniedziałek wtorek środa czwartek piątek sobota'.split(' ');
+const ACC='w niedzielę|w poniedziałek|we wtorek|w środę|w czwartek|w piątek|w sobotę'.split('|');
+const SH='nd pn wt śr czw pt sob'.split(' ');
+const HOL=['1-1','1-6','3-28','3-29','5-1','5-3','5-16','5-27','8-15','11-1','11-11','12-24','12-25','12-26'];
+// Dni jako numery kalendarzowe (bez strefy), żeby data nigdy się nie przesunęła
+const num=(m,d)=>Date.UTC(2027,m-1,d)/864e5, wd=n=>new Date(n*864e5).getUTCDay(), parts=n=>{const x=new Date(n*864e5);return[x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate()]};
+const today=()=>{const t=new Date;return Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5};
+const hour=()=>new Date().getHours();
+// Od 15:00 w dniu odbioru góra strony przechodzi do kolejnego terminu
+const from=()=>today()+(hour()>=15?1:0);
+const ALL=PLAN.split('|').flatMap(s=>{const[m,r]=s.split(':');return r.split(' ').map(x=>{const[,d,k]=x.match(/(\d+)(\w+)/);return{m:+m,d:+d,k:[...k],n:num(+m,+d)}})});
+let on=[],showPast=false;
+let S={view:'list',rem:'-1,20'};
+try{S={...S,...JSON.parse(localStorage.getItem('odpady2027')||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem('odpady2027',JSON.stringify(S))}catch{}};
+// on = wybrane frakcje, pusta lista oznacza wszystkie; celowo niezapisywane między wizytami
+const shown=()=>on.length?ALL.map(e=>({...e,k:e.k.filter(k=>on.includes(k))})).filter(e=>e.k.length):ALL;
+const mark=k=>`<i class="m" style="background:${F[k][1]}"></i>`;
+const names=e=>e.k.map(k=>F[k][0].toLowerCase()).join(', ').replace(/, ([^,]*)$/,' i $1');
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const inDays=n=>n===0?'dziś':n===1?'jutro':n===2?'pojutrze':`za ${n} dni`;
+const pic=x=>`<svg viewBox="0 0 120 160" aria-hidden="true"><ellipse cx="62" cy="152" rx="56" ry="6" fill="#0005"/>${x}</svg>`;
+const ART={
+T:pic('<path d="M40 50C14 72 6 112 14 138q4 14 20 14h54q16 0 19-14c7-28-3-66-29-88z" fill="#ff9c5b"/><path d="M78 50c26 22 36 60 29 88q-3 14-19 14H74c18-26 18-70-6-102z" fill="#0002"/><path d="M38 48C28 36 26 26 32 20q8 6 13 2 7-8 14-2 7-6 14 2 6 4 14-2c6 8 2 18-7 28z" fill="#ffb27d"/><path d="M36 46h46v9H36z" fill="#b85a22"/><path d="M34 74c-8 14-11 32-9 48M54 68c-3 12-4 22-3 32" fill="none" stroke="#fff6" stroke-width="5" stroke-linecap="round"/>'),
+E:pic('<rect x="10" y="40" width="100" height="110" rx="7" fill="#eef1f3"/><path d="M92 40h11q7 0 7 7v96q0 7-7 7H92z" fill="#0002"/><path d="M10 64V47q0-7 7-7h86q7 0 7 7v17z" fill="#c9d1d6"/><rect x="18" y="47" width="28" height="10" rx="2" fill="#8d9699"/><circle cx="80" cy="52" r="6" fill="#4d5a60"/><circle cx="97" cy="52" r="4" fill="#a98be0"/><circle cx="60" cy="106" r="33" fill="#8d9699"/><circle cx="60" cy="106" r="25" fill="#22343d"/><path d="M36 111q12-8 24 0t24 0a25 25 0 0 1-48 0z" fill="#5fb0dc"/><path d="M43 97q5-10 15-12" fill="none" stroke="#fff9" stroke-width="5" stroke-linecap="round"/>'),
+W:pic('<path d="M20 146h9v7h-9zM91 146h9v7h-9z" fill="#5b3a1e"/><path d="M16 104V86q0-14 14-14h60q14 0 14 14v18z" fill="#a98be0"/><path d="M60 74v34" stroke="#0003" stroke-width="3"/><path d="M20 108h80v22H20z" fill="#bfa6ec"/><path d="M60 108v22" stroke="#0003" stroke-width="3"/><path d="M18 128h84v20H18z" fill="#8a6cc4"/><rect x="3" y="98" width="21" height="50" rx="9" fill="#a98be0"/><rect x="96" y="98" width="21" height="50" rx="9" fill="#8a6cc4"/><path d="M30 80h22" stroke="#fff6" stroke-width="5" stroke-linecap="round"/>'),
+O:pic('<circle cx="60" cy="98" r="54" fill="#59666c"/><circle cx="60" cy="98" r="48" fill="none" stroke="#2b353a" stroke-width="12" stroke-dasharray="9 6"/><circle cx="60" cy="98" r="44" fill="#2b353a"/><circle cx="60" cy="98" r="36" fill="none" stroke="#6f7d84" stroke-width="3"/><circle cx="60" cy="98" r="26" fill="#c9d1d6"/><path d="M60 98V75M60 98l22-7M60 98l14 19M60 98l-14 19M60 98l-22-7" stroke="#59666c" stroke-width="7"/><circle cx="60" cy="98" r="7" fill="#eef1f3"/><path d="M22 74q8-14 22-20" fill="none" stroke="#fff5" stroke-width="4" stroke-linecap="round"/>')};
+const svg=c=>`<svg viewBox="0 0 120 160" aria-hidden="true"><ellipse cx="64" cy="152" rx="50" ry="6" fill="#0005"/><path d="M16 36h88l-9 108q-1 6-7 6H32q-6 0-7-6z" fill="${c}"/><path d="M80 36h24l-9 108q-1 6-7 6H72z" fill="#0002"/><path d="M27 46h7l6 92h-6z" fill="#fff5"/><path d="M12 24q0-8 9-9l74-5q12 0 13 14v14H12z" fill="${c}"/><path d="M12 30h96v9H12z" fill="#0003"/><path d="M44 13q0-8 8-8h16q8 0 8 6" fill="none" stroke="#0006" stroke-width="5"/><circle cx="34" cy="146" r="11" fill="#14201d"/><circle cx="34" cy="146" r="4" fill="#8d9699"/><circle cx="87" cy="146" r="11" fill="#14201d"/><circle cx="87" cy="146" r="4" fill="#8d9699"/></svg>`;
+
+// Dopisek przy rzadkich frakcjach: co najmniej 60 dni przerwy albo ostatni odbiór w roku
+const RARE='STEWO';
+const after=(k,n)=>{const a=ALL.filter(e=>e.k.includes(k)),x=a.find(e=>e.n>n);return!RARE.includes(k)?'':a.length===1?'jedyny odbiór w roku':!x?'ostatni odbiór w 2027':x.n-n>=60?`potem dopiero ${x.d} ${GEN[x.m-1]}`:''};
+function when(){
+ const t=today(),a=Object.keys(F).map(k=>({k,e:ALL.find(e=>e.n>=from()&&e.k.includes(k))})).sort((x,y)=>(x.e?.n??1e9)-(y.e?.n??1e9));
+ $('each').hidden=!a[0].e;
+ $('eachl').innerHTML=a.map(({k,e})=>{const g=e?after(k,e.n):'';return`<li>${mark(k)}<b>${F[k][0]}</b><span>${e?`${cap(inDays(e.n-t))}<small>${SH[wd(e.n)]}, ${e.d} ${GEN[e.m-1]}</small>`:'<small>już nie w 2027</small>'}</span>${g?`<em>${cap(g)}</em>`:''}</li>`}).join('');
+}
+function hero(){
+ const t=today(),up=ALL.filter(e=>e.n>=from()),e=up[0],now=hour()>=15&&ALL.find(e=>e.n===t);
+ $('done').hidden=!now;$('done').textContent=now?`Dzisiejszy odbiór: ${names(now)}`:'';
+ if(!e){$('when').textContent='Koniec odbiorów w 2027';$('sub').textContent='Potrzebny będzie harmonogram na kolejny rok.';$('odd').hidden=$('gap').hidden=$('nextbox').hidden=$('lead').hidden=$('badge').hidden=true;$('bins').innerHTML=$('next').innerHTML='';return}
+ const left=e.n-t,w=wd(e.n);$('lead').hidden=false;$('nextbox').hidden=up.length<2;
+ $('badge').hidden=false;$('badge').className='d'+Math.min(left,3);
+ $('badge').textContent=left===0?'Dzisiaj':left===1?'Jutro':cap(inDays(left));
+ $('when').textContent=`${cap(DAY[w])}, ${e.d}\u00a0${GEN[e.m-1]}`;
+ const tip=left===0?'Odpady powinny już stać. Odbiór od 7:00.':left===1?'Wystaw dziś wieczorem. Odbiór od 7:00.':`Wystaw ${left===2?'jutro':ACC[(w+6)%7]} wieczorem. Odbiór od 7:00.`;
+ $('sub').innerHTML=tip.split(/(?<=\.) /).map(x=>`<span>${x}</span>`).join(' ');
+ $('odd').hidden=w===2;$('odd').textContent=`Uwaga: ${DAY[w]}, nie wtorek`;
+ const by={};for(const k of e.k){const g=after(k,e.n);if(g)(by[g]??=[]).push(k)}
+ $('gap').textContent=Object.entries(by).map(([g,k])=>`${cap(names({k}))}: ${g}`).join('. ');$('gap').hidden=!$('gap').textContent;
+ $('bins').innerHTML=e.k.flatMap(k=>BINS[k].map(([n,c])=>`<div>${ART[k]||svg(c)}<span>${n.replace('- ','&shy;')}</span></div>`)).join('');
+ $('bins').style.setProperty('--n',$('bins').children.length);
+ $('next').innerHTML=up.slice(1,4).map(x=>`<li><b>${cap(SH[wd(x.n)])}, ${x.d} ${GEN[x.m-1]}</b><div>${x.k.map(k=>`<span>${mark(k)}${F[k][0]}</span>`).join('')}</div><small>${cap(inDays(x.n-t))}</small></li>`).join('');
+}
+function year(){
+ const t=today(),ev=shown(),nx=ev.find(e=>e.n>=from())?.n,over=t>=num(12,31)+1,old=m=>!over&&new Date(Date.UTC(2027,m,0)).getTime()/864e5<t,list=S.view==='list';
+ $('v-list').setAttribute('aria-pressed',list);$('v-cal').setAttribute('aria-pressed',!list);
+ $('filters').innerHTML=`<button data-k="all" aria-pressed="${!on.length}">Wszystkie</button>`+Object.keys(F).map(k=>`<button data-k="${k}" aria-pressed="${on.includes(k)}">${mark(k)}${F[k][0]}</button>`).join('');
+ $('flab').textContent=on.length?on.map(k=>F[k][0]).join(', '):'Wszystkie frakcje';
+ const f=ev.find(e=>e.n>=from()),c=ev.length,sel8=names({k:on});
+ $('sum').hidden=!on.length;$('sum').textContent=on.length?`${cap(sel8)}: ${c} ${c===1?'odbiór':c%10>1&&c%10<5&&(c<10||c>20)?'odbiory':'odbiorów'} w roku. ${f?`Najbliższy ${ACC[wd(f.n)]}, ${f.d} ${GEN[f.m-1]} (${inDays(f.n-t)}).`:'W tym roku już żadnego.'}`:'';
+ $('scope').textContent=on.length?`Plik obejmie tylko: ${sel8}.`:'Plik obejmie wszystkie frakcje.';
+ const past=MON.filter((_,i)=>old(i+1)&&ev.some(e=>e.m===i+1)).length;
+ $('past').hidden=!past;$('past').setAttribute('aria-expanded',showPast);$('past').textContent=showPast?'Ukryj minione miesiące':`Pokaż minione miesiące (${past})`;
+ $('year').innerHTML=MON.map((name,i)=>{
+  const m=i+1,es=ev.filter(e=>e.m===m);if(!es.length||old(m)&&!showPast)return'';let h=`<section><h3>${name}</h3>`;
+  if(list)h+=es.map(e=>`<div class="row${e.n<t?' past':e.n===nx?' is-next':''}"><time datetime="2027-${String(m).padStart(2,0)}-${String(e.d).padStart(2,0)}"${wd(e.n)===2?'':' class="odd"'}>${e.d}<small>${SH[wd(e.n)]}</small></time><div>${e.k.map(k=>`<span>${mark(k)}${F[k][0]}</span>`).join('')}</div></div>`).join('');
+  else{
+   const a=num(m,1),len=new Date(Date.UTC(2027,m,0)).getUTCDate();
+   h+='<div class="grid">'+['pn','wt','śr','cz','pt','so','nd'].map(x=>`<div class="wd">${x}</div>`).join('')+'<div></div>'.repeat((wd(a)+6)%7);
+   for(let d=1;d<=len;d++){const n=a+d-1,e=es.find(x=>x.d===d),c=(HOL.includes(m+'-'+d)||wd(n)===0?'hol ':'')+(n===t?'now':'');
+    h+=e?`<button class="${c}${n===nx?' nx':''}" data-n="${n}" aria-label="${d} ${GEN[i]}: ${names(e)}">${d}<span class="dots">${e.k.map(mark).join('')}</span></button>`:`<div class="${c}">${d}</div>`}
+   h+='</div>'}
+  return h+'</section>'}).join('');
+}
+
+function makeIcs(){
+ const[sh,hr]=S.rem.split(',').map(Number),p=x=>String(x).padStart(2,'0'),esc=s=>s.replace(/,/g,'\\,'),stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+ // łamanie linii co 75 bajtów według RFC 5545
+ const fold=l=>{let o='',c=0;for(const ch of l){const b=new TextEncoder().encode(ch).length;if(c+b>73){o+='\r\n ';c=1}o+=ch;c+=b}return o};
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Odbior odpadow 2027//PL','CALSCALE:GREGORIAN','X-WR-CALNAME:Odbiór odpadów 2027','BEGIN:VTIMEZONE','TZID:Europe/Warsaw','BEGIN:DAYLIGHT','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','TZNAME:CEST','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','TZNAME:CET','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','END:STANDARD','END:VTIMEZONE'];
+ for(const e of shown()){if(e.n<today())continue;const[y,m,d]=parts(e.n+sh),dt=`${y}${p(m)}${p(d)}T${p(hr)}`;
+  L.push('BEGIN:VEVENT',`UID:odpady-2027${p(e.m)}${p(e.d)}@harmonogram`,`DTSTAMP:${stamp}`,`DTSTART;TZID=Europe/Warsaw:${dt}0000`,`DTEND;TZID=Europe/Warsaw:${dt}1500`,`SUMMARY:${esc('Wystaw odpady: '+names(e))}`,`DESCRIPTION:${esc(`Odbiór: ${DAY[wd(e.n)]}, ${e.d} ${GEN[e.m-1]}, od 7:00.`)}`,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Wystaw odpady','TRIGGER:PT0M','END:VALARM','END:VEVENT')}
+ L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n'}
+$('ics').onclick=()=>{
+ if(!shown().some(e=>e.n>=today())){$('msg').textContent='Brak przyszłych odbiorów wybranych frakcji.';return}
+ const data=makeIcs(),filename='odpady-2027.ics';
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);
+  $('msg').textContent='Gotowe. Otwórz plik odpady-2027.ics, aby dodać wpisy.'}
+ catch{$('msg').textContent='Plik nie został zapisany. Spróbuj ponownie.'}};
+const all=()=>{hero();when();year()};
+$('past').onclick=()=>{showPast=!showPast;year()};
+const menu=o=>$('fbtn').setAttribute('aria-expanded',o);
+$('fbtn').onclick=()=>menu($('fbtn').getAttribute('aria-expanded')!=='true');
+document.addEventListener('pointerdown',e=>{if(!$('pick').contains(e.target))menu(false)});
+$('pick').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fbtn').getAttribute('aria-expanded')==='true'){menu(false);$('fbtn').focus()}});
+$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on=k==='all'?[]:on.includes(k)?on.filter(x=>x!==k):Object.keys(F).filter(x=>x===k||on.includes(x));if(on.length===8)on=[];year();if(k==='all')menu(false);else $('filters').querySelector(`[data-k=${k}]`).focus()};
+// Dymek w kalendarzu: najechanie, fokus z klawiatury albo stuknięcie
+const tip=$('tip');let src=null,wait;
+const place=()=>{if(!src)return;const b=src.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(b.left+b.width/2-w/2,document.documentElement.clientWidth-w-8))+'px';tip.style.top=(b.top-h-8<8?b.bottom+8:b.top-h-8)+'px'};
+const hide=()=>{clearTimeout(wait);src?.classList.remove('open');src=null;if(tip.matches(':popover-open'))tip.hidePopover()};
+const show=b=>{clearTimeout(wait);if(src===b)return;hide();const e=shown().find(x=>x.n===+b.dataset.n);if(!e)return;src=b;b.classList.add('open');tip.innerHTML=`<b>${cap(DAY[wd(e.n)])}, ${e.d} ${GEN[e.m-1]}</b>${e.k.map(k=>`<span>${mark(k)}${F[k][0]}</span>`).join('')}`;tip.showPopover();place()};
+const later=()=>{clearTimeout(wait);wait=setTimeout(hide,150)};
+const day=e=>e.target.closest?.('.grid button');
+$('year').onpointerover=e=>{if(e.pointerType==='touch')return;const b=day(e);if(b)show(b)};
+$('year').onpointerout=e=>{if(e.pointerType!=='touch'&&day(e))later()};
+tip.onpointerenter=()=>clearTimeout(wait);tip.onpointerleave=e=>{if(e.pointerType!=='touch')later()};
+$('year').onclick=e=>{const b=day(e);if(b)show(b)};
+$('year').addEventListener('focusin',e=>{const b=day(e);if(b?.matches(':focus-visible'))show(b)});
+$('year').addEventListener('focusout',later);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+document.addEventListener('pointerdown',e=>{if(!day(e)&&!tip.contains(e.target))hide()});
+addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
+$('v-list').onclick=()=>{S.view='list';save();year()};$('v-cal').onclick=()=>{S.view='cal';save();year()};
+$('rem').value=S.rem;$('rem').onchange=e=>{S.rem=e.target.value;save()};
+const tree=(x,h,b)=>`<path d="M${x} ${b-h}l${h*.16} ${h*.36}h-${h*.07}l${h*.15} ${h*.32}h-${h*.08}l${h*.15} ${h*.32}h-${h*.62}l${h*.15}-${h*.32}h-${h*.08}l${h*.15}-${h*.32}h-${h*.07}z"/>`;
+$('far').innerHTML=Array.from({length:26},(_,i)=>tree(i*49,85+(i*37%5)*17,245)).join('');
+$('near').innerHTML=Array.from({length:17},(_,i)=>tree(i*77+20,60+(i*53%7)*11,245)).join('');
+let last=from();const tick=()=>{if(from()!==last){last=from();hide();all()}};
+setInterval(tick,6e4);document.addEventListener('visibilitychange',tick);
+all();
+}
+</script></body></html>
