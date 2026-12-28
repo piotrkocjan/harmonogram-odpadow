@@ -38,9 +38,8 @@ header .in{position:relative}
 #bins{--g:clamp(6px,2vw,22px);display:flex;gap:var(--g);width:min(100%,calc(var(--n)*(160px + var(--g))));align-items:end}
 #bins div{flex:0 1 160px;padding:0 0 18px;text-align:center;font-size:16px;font-weight:600;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:10px;align-self:stretch;justify-content:start}
 #bins svg{width:100%;max-height:200px;display:block}
-.next{--soft:#b9d3c8;--line:#3b6a5c;background:#0b3129;color:#fff;padding-block:clamp(10px,1.5vw,18px) clamp(24px,3vw,40px)}.next .in{border:1.5px solid var(--line);border-radius:12px;padding:20px clamp(16px,2.5vw,28px) 22px}.next h2{font-size:28px;margin-bottom:24px}.next li div{display:flex;flex-wrap:wrap;gap:0 12px}.next li span{display:inline-flex;align-items:center;gap:6px}.next small{display:block;font-size:15px;color:var(--soft)}
-.next ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px}
-.next b{display:block;font-weight:600;font-size:18px;line-height:1.3;margin-bottom:8px}
+
+
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .bar button,.seg button{border:1.5px solid var(--line);background:none;padding:6px 14px;display:flex;align-items:center;gap:8px;font-weight:500}
 #gap,#done{font-size:15px;color:#d5e8df;margin-top:10px}#gap{font-weight:600;color:var(--sun)}
@@ -82,7 +81,7 @@ i.m{display:inline-block;width:14px;height:14px;border-radius:4px;flex:none;box-
 footer{background:var(--fill)}footer .two{align-items:start}
 #src{margin-top:24px;font-size:16px}footer #src a{font:inherit;font-weight:600;white-space:normal}
 footer a{color:inherit;font:700 32px "Barlow Condensed",sans-serif;white-space:nowrap}
-@media(max-width:640px){.two{grid-template-columns:1fr}.next ul{grid-template-columns:1fr}.next li{display:grid;grid-template-columns:142px 1fr;gap:0 10px;align-items:baseline}.next b{white-space:nowrap;font-size:16px;line-height:1.5;margin:0}.next li{font-size:16px}.next h2{font-size:22px;margin-bottom:18px}.next small{font-size:14px}#eachl{grid-template-columns:1fr;font-size:16px;margin-top:10px}#eachl li{min-height:0}#past{width:100%}h2{font-size:28px}h3{font-size:21px}
+@media(max-width:640px){.two{grid-template-columns:1fr}#eachl{grid-template-columns:1fr;font-size:16px;margin-top:10px}#eachl li{min-height:0}#past{width:100%}h2{font-size:28px}h3{font-size:21px}
 .head{flex-wrap:nowrap;gap:8px}.head h2{font-size:clamp(22px,7vw,28px);white-space:nowrap}.seg{flex:none}.seg button{padding:6px 12px}#sum{font-size:16px;margin-top:16px}
 #pick{position:relative;margin-top:14px}
 #fbtn{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--line);background:none;padding:8px 14px;font-weight:500;text-align:left}
@@ -92,15 +91,13 @@ footer a{color:inherit;font:700 32px "Barlow Condensed",sans-serif;white-space:n
 .bar button{border:0;border-radius:6px;padding:8px 10px;gap:10px;text-align:left}
 .bar [aria-pressed=true]{background:var(--fill);color:var(--ink)}
 .bar [aria-pressed=true]::after{content:"";width:7px;height:13px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 6px 0 auto}
-.row{grid-template-columns:54px 1fr;font-size:16px}.row time{font-size:20px}.row time small{font-size:14px}footer a{font-size:24px}.next small{grid-column:2}#bins div{font-size:15px;padding-bottom:10px}#sub{font-size:14px;padding-bottom:14px}#sub span{display:inline}}
-@media(max-width:350px){.next li{grid-template-columns:1fr}.next small{grid-column:1}}
+.row{grid-template-columns:54px 1fr;font-size:16px}.row time{font-size:20px}.row time small{font-size:14px}footer a{font-size:24px}#bins div{font-size:15px;padding-bottom:10px}#sub{font-size:14px;padding-bottom:14px}#sub span{display:inline}}
 @media(min-width:900px){body{zoom:1.1}}
 </style></head><body>
 <header class="band">
 <svg class="trees" viewBox="0 0 1200 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="far" transform="translate(0 -46)" fill="#174d40"></g><g id="near" transform="translate(0 -46)" fill="#0b3129"></g><path d="M0 192q300-14 600-4t600-2v84H0z" fill="#0b3129"/></svg>
 <div class="in"><p id="place">Barchów · Kaliska · Pogorzelec</p><p id="lead">Najbliższy odbiór</p><div id="top"><h1 id="when"></h1><p id="badge" hidden></p></div><p id="odd" hidden></p><p id="gap" hidden></p><p id="done" hidden></p>
 <div id="foot"><div id="bins"></div><p id="sub"></p></div></div></header>
-<section class="band next" id="nextbox"><div class="in"><h2>Kolejne odbiory</h2><ul id="next"></ul></div></section>
 <section class="band" id="each"><div class="in"><h2>Kiedy co odbierają?</h2><ul id="eachl"></ul></div></section>
 <main>
 <section class="band"><div class="in">
@@ -172,10 +169,10 @@ function when(){
  $('eachl').innerHTML=a.map(({k,e})=>{const g=e?after(k,e.n):'';return`<li>${mark(k)}<b>${F[k][0]}</b><span>${e?far(e,e.n-t):'<small>już nie w 2027</small>'}</span>${g?`<em>${cap(g)}</em>`:''}</li>`}).join('');
 }
 function hero(){
- const t=today(),up=ALL.filter(e=>e.n>=from()),e=up[0],now=hour()>=15&&ALL.find(e=>e.n===t);
+ const t=today(),e=ALL.find(e=>e.n>=from()),now=hour()>=15&&ALL.find(e=>e.n===t);
  $('done').hidden=!now;$('done').textContent=now?`Dzisiejszy odbiór: ${names(now)}`:'';
- if(!e){$('when').textContent='Koniec odbiorów w 2027';$('sub').textContent='Potrzebny będzie harmonogram na kolejny rok.';$('odd').hidden=$('gap').hidden=$('nextbox').hidden=$('lead').hidden=$('badge').hidden=true;$('bins').innerHTML=$('next').innerHTML='';return}
- const left=e.n-t,w=wd(e.n);$('lead').hidden=false;$('nextbox').hidden=up.length<2;
+ if(!e){$('when').textContent='Koniec odbiorów w 2027';$('sub').textContent='Potrzebny będzie harmonogram na kolejny rok.';$('odd').hidden=$('gap').hidden=$('lead').hidden=$('badge').hidden=true;$('bins').innerHTML='';return}
+ const left=e.n-t,w=wd(e.n);$('lead').hidden=false;
  $('badge').hidden=false;$('badge').className='d'+Math.min(left,3);
  $('badge').textContent=left===0?'Dzisiaj':left===1?'Jutro':cap(inDays(left));
  $('when').textContent=`${cap(DAY[w])}, ${e.d}\u00a0${GEN[e.m-1]}`;
@@ -186,7 +183,6 @@ function hero(){
  $('gap').textContent=Object.entries(by).map(([g,k])=>`${cap(names({k}))}: ${g}`).join('. ');$('gap').hidden=!$('gap').textContent;
  $('bins').innerHTML=e.k.flatMap(k=>BINS[k].map(([n,c])=>`<div>${ART[k]||svg(c)}<span>${n.replace('- ','&shy;')}</span></div>`)).join('');
  $('bins').style.setProperty('--n',$('bins').children.length);
- $('next').innerHTML=up.slice(1,4).map(x=>`<li><b>${cap(SH[wd(x.n)])}, ${x.d} ${GEN[x.m-1]}</b><div>${x.k.map(k=>`<span>${mark(k)}${F[k][0]}</span>`).join('')}</div><small>${cap(inDays(x.n-t))}</small></li>`).join('');
 }
 function year(){
  const t=today(),ev=shown(),nx=ev.find(e=>e.n>=from())?.n,over=t>=num(12,31)+1,old=m=>!over&&new Date(Date.UTC(2027,m,0)).getTime()/864e5<t,list=S.view==='list';
