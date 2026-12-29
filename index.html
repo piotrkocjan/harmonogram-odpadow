@@ -199,7 +199,7 @@ function year(){
   else{
    const a=num(m,1),len=new Date(Date.UTC(2027,m,0)).getUTCDate();
    h+='<div class="grid">'+['pn','wt','śr','cz','pt','so','nd'].map(x=>`<div class="wd">${x}</div>`).join('')+'<div></div>'.repeat((wd(a)+6)%7);
-   for(let d=1;d<=len;d++){const n=a+d-1,e=es.find(x=>x.d===d),c=(HOL.includes(m+'-'+d)||wd(n)===0?'hol ':'')+(n===t?'now':'');
+   for(let d=1;d<=len;d++){const n=a+d-1,e=es.find(x=>x.d===d),c=(HOL.includes(m+'-'+d)||wd(n)===0?'hol ':'')+(n===t?'now':n<t?'past':'');
     h+=e?`<button class="${c}${n===nx?' nx':''}" data-n="${n}" aria-label="${d} ${GEN[i]}: ${names(e)}">${d}<span class="dots">${e.k.map(mark).join('')}</span></button>`:`<div class="${c}">${d}</div>`}
    h+='</div>'}
   return h+'</section>'}).join('');
