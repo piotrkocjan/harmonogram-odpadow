@@ -45,7 +45,7 @@ header .in{position:relative}
 #each{background:var(--fill)}#eachl{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:14px}
 #eachl li{display:grid;grid-template-columns:14px 1fr auto;gap:0 10px;align-items:center;align-content:center;border-top:1px solid var(--line);padding:9px 0;min-height:64px;line-height:1.35}
 #eachl b{font-weight:500}#eachl span{text-align:right;font-weight:600}#eachl small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
-#past{border:1.5px solid var(--line);background:none;padding:6px 14px;margin-top:20px;font-weight:500}
+#past{border:0;background:none;padding:6px 0;min-height:0;margin-top:12px;font-size:14px;font-weight:400;color:var(--soft);text-decoration:underline;text-underline-offset:3px}#past:hover{color:var(--ink)}
 #sum{font-size:20px;font-weight:500;margin-top:20px}
 .bar [aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
@@ -80,7 +80,7 @@ i.m{display:inline-block;width:14px;height:14px;border-radius:4px;flex:none;box-
 footer{background:var(--fill)}footer .two{align-items:start}
 #src{margin-top:24px;font-size:16px}footer #src a{font:inherit;font-weight:600;white-space:normal}
 footer a{color:inherit;font:700 32px "Barlow Condensed",sans-serif;white-space:nowrap}
-@media(max-width:640px){.two{grid-template-columns:1fr}#eachl{grid-template-columns:1fr;font-size:16px;margin-top:10px}#eachl li{min-height:0}#past{width:100%}h2{font-size:28px}h3{font-size:21px}
+@media(max-width:640px){.two{grid-template-columns:1fr}#eachl{grid-template-columns:1fr;font-size:16px;margin-top:10px}#eachl li{min-height:0}h2{font-size:28px}h3{font-size:21px}
 .head{flex-wrap:nowrap;gap:8px}.head h2{font-size:clamp(22px,7vw,28px);white-space:nowrap}.seg{flex:none}.seg button{padding:6px 12px}#sum{font-size:16px;margin-top:16px}
 #pick{position:relative;margin-top:14px}
 #fbtn{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--line);background:none;padding:8px 14px;font-weight:500;text-align:left}
