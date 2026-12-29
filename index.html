@@ -165,7 +165,7 @@ const far=(e,n)=>{const d=`${e.d} ${GEN[e.m-1]}`,[a,b]=n<=14?[cap(inDays(n)),`${
 function when(){
  const t=today(),a=Object.keys(F).map(k=>({k,e:ALL.find(e=>e.n>=from()&&e.k.includes(k))})).sort((x,y)=>(x.e?.n??1e9)-(y.e?.n??1e9));
  $('each').hidden=!a[0].e;
- $('eachl').innerHTML=a.map(({k,e})=>{const g=e?after(k,e.n):'';return`<li>${mark(k)}<b>${F[k][0]}</b><span>${e?far(e,e.n-t):'<small>już nie w 2027</small>'}${g?`<small>${g}</small>`:''}</span></li>`}).join('');
+ $('eachl').innerHTML=a.map(({k,e})=>`<li>${mark(k)}<b>${F[k][0]}</b><span>${e?far(e,e.n-t):'<small>już nie w 2027</small>'}</span></li>`).join('');
 }
 function hero(){
  const t=today(),e=ALL.find(e=>e.n>=from()),now=hour()>=15&&ALL.find(e=>e.n===t);
