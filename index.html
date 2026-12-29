@@ -225,7 +225,7 @@ const menu=o=>$('fbtn').setAttribute('aria-expanded',o);
 $('fbtn').onclick=()=>menu($('fbtn').getAttribute('aria-expanded')!=='true');
 document.addEventListener('pointerdown',e=>{if(!$('pick').contains(e.target))menu(false)});
 $('pick').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fbtn').getAttribute('aria-expanded')==='true'){menu(false);$('fbtn').focus()}});
-$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on=k==='all'?[]:on.includes(k)?on.filter(x=>x!==k):Object.keys(F).filter(x=>x===k||on.includes(x));if(on.length===8)on=[];year();if(k==='all')menu(false);else $('filters').querySelector(`[data-k=${k}]`).focus()};
+$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on=k==='all'?[]:on.includes(k)?on.filter(x=>x!==k):Object.keys(F).filter(x=>x===k||on.includes(x));if(on.length===8)on=[];year();menu(false);($('fbtn').offsetParent?$('fbtn'):$('filters').querySelector(`[data-k=${k}]`)).focus()};
 // Dymek w kalendarzu: najechanie, fokus z klawiatury albo stuknięcie
 const tip=$('tip');let src=null,wait;
 const place=()=>{if(!src)return;const at=(x,y)=>{tip.style.left=x+'px';tip.style.top=y+'px';return tip.getBoundingClientRect()};
