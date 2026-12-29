@@ -109,7 +109,7 @@ footer a{color:inherit;font:700 32px "Barlow Condensed",sans-serif;white-space:n
 <p class="note">Odbiory zwykle wypadają we wtorek. Inne dni tygodnia są na liście zaznaczone na żółto.</p>
 </div></section>
 <section class="band cal"><div class="in two"><div><h2>Niech telefon pamięta za Ciebie</h2>
-<p>Pobierz plik i otwórz go na telefonie albo zaimportuj w Kalendarzu Google. Dostaniesz wpis na każdy odbiór frakcji wybranych w filtrze powyżej.</p><p id="scope"></p></div>
+<p>Pobierz plik i otwórz go na telefonie albo zaimportuj w Kalendarzu Google. Dostaniesz wpis na każdy odbiór wszystkich frakcji albo tylko tej wybranej w filtrze powyżej.</p><p id="scope"></p></div>
 <div><label for="rem">Kiedy przypomnieć</label><select id="rem"><option value="-1,18">Dzień wcześniej o 18:00</option><option value="-1,20" selected>Dzień wcześniej o 20:00</option><option value="-1,21">Dzień wcześniej o 21:00</option><option value="0,6">W dniu odbioru o 6:00</option></select>
 <button class="go" id="ics">Pobierz przypomnienia</button><p id="msg" role="status"></p></div></div></section>
 </main>
@@ -143,7 +143,7 @@ let on=[],showPast=false;
 let S={view:'list',rem:'-1,20'};
 try{S={...S,...JSON.parse(localStorage.getItem('odpady2027')||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem('odpady2027',JSON.stringify(S))}catch{}};
-// on = wybrane frakcje, pusta lista oznacza wszystkie; celowo niezapisywane między wizytami
+// on = wybrana frakcja (najwyżej jedna), pusta lista oznacza wszystkie; celowo niezapisywane między wizytami
 const shown=()=>on.length?ALL.map(e=>({...e,k:e.k.filter(k=>on.includes(k))})).filter(e=>e.k.length):ALL;
 const mark=k=>`<i class="m" style="background:${F[k][1]}"></i>`;
 const names=e=>e.k.map(k=>F[k][0].toLowerCase()).join(', ').replace(/, ([^,]*)$/,' i $1');
@@ -214,7 +214,7 @@ function makeIcs(){
   L.push('BEGIN:VEVENT',`UID:odpady-2027${p(e.m)}${p(e.d)}@harmonogram`,`DTSTAMP:${stamp}`,`DTSTART;TZID=Europe/Warsaw:${dt}0000`,`DTEND;TZID=Europe/Warsaw:${dt}1500`,`SUMMARY:${esc('Wystaw odpady: '+names(e))}`,`DESCRIPTION:${esc(`Odbiór: ${DAY[wd(e.n)]}, ${e.d} ${GEN[e.m-1]}, od 7:00.`)}`,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Wystaw odpady','TRIGGER:PT0M','END:VALARM','END:VEVENT')}
  L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n'}
 $('ics').onclick=()=>{
- if(!shown().some(e=>e.n>=today())){$('msg').textContent='Brak przyszłych odbiorów wybranych frakcji.';return}
+ if(!shown().some(e=>e.n>=today())){$('msg').textContent='W tym roku nie ma już takich odbiorów.';return}
  const data=makeIcs(),filename='odpady-2027.ics';
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);
   $('msg').textContent='Gotowe. Otwórz plik odpady-2027.ics, aby dodać wpisy.'}
@@ -225,7 +225,7 @@ const menu=o=>$('fbtn').setAttribute('aria-expanded',o);
 $('fbtn').onclick=()=>menu($('fbtn').getAttribute('aria-expanded')!=='true');
 document.addEventListener('pointerdown',e=>{if(!$('pick').contains(e.target))menu(false)});
 $('pick').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fbtn').getAttribute('aria-expanded')==='true'){menu(false);$('fbtn').focus()}});
-$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on=k==='all'?[]:on.includes(k)?on.filter(x=>x!==k):Object.keys(F).filter(x=>x===k||on.includes(x));if(on.length===8)on=[];year();menu(false);($('fbtn').offsetParent?$('fbtn'):$('filters').querySelector(`[data-k=${k}]`)).focus()};
+$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on=k==='all'?[]:[k];year();menu(false);($('fbtn').offsetParent?$('fbtn'):$('filters').querySelector(`[data-k=${k}]`)).focus()};
 // Dymek w kalendarzu: najechanie, fokus z klawiatury albo stuknięcie
 const tip=$('tip');let src=null,wait;
 const place=()=>{if(!src)return;const at=(x,y)=>{tip.style.left=x+'px';tip.style.top=y+'px';return tip.getBoundingClientRect()};
