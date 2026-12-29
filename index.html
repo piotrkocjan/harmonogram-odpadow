@@ -106,10 +106,10 @@ footer a{color:inherit;font:700 32px "Barlow Condensed",sans-serif;white-space:n
 <p id="sum" role="status" hidden></p>
 <button id="past" aria-controls="year" hidden></button>
 <div id="year"></div>
-<p class="note">Odbiory zwykle wypadają we wtorek. Inne dni tygodnia są na liście zaznaczone na żółto.</p>
+<p class="note">Odbiory zwykle wypadają we wtorek.<span id="oddnote"> Przy innych dniach skrót dnia tygodnia ma żółte tło.</span></p>
 </div></section>
 <section class="band cal"><div class="in two"><div><h2>Niech telefon pamięta za Ciebie</h2>
-<p>Pobierz plik i otwórz go na telefonie albo zaimportuj w Kalendarzu Google. Dostaniesz wpis na każdy odbiór wszystkich frakcji albo tylko tej wybranej w filtrze powyżej.</p><p id="scope"></p></div>
+<p>Pobierz plik i otwórz go na telefonie albo zaimportuj w Kalendarzu Google. Dostaniesz wpis na każdy odbiór, dla wszystkich frakcji.</p></div>
 <div><label for="rem">Kiedy przypomnieć</label><select id="rem"><option value="-1,18">Dzień wcześniej o 18:00</option><option value="-1,20" selected>Dzień wcześniej o 20:00</option><option value="-1,21">Dzień wcześniej o 21:00</option><option value="0,6">W dniu odbioru o 6:00</option></select>
 <button class="go" id="ics">Pobierz przypomnienia</button><p id="msg" role="status"></p></div></div></section>
 </main>
@@ -185,12 +185,11 @@ function hero(){
 }
 function year(){
  const t=today(),ev=shown(),nx=ev.find(e=>e.n>=from())?.n,over=t>=num(12,31)+1,old=m=>!over&&new Date(Date.UTC(2027,m,0)).getTime()/864e5<t,list=S.view==='list';
- $('v-list').setAttribute('aria-pressed',list);$('v-cal').setAttribute('aria-pressed',!list);
+ $('oddnote').hidden=!list;$('v-list').setAttribute('aria-pressed',list);$('v-cal').setAttribute('aria-pressed',!list);
  $('filters').innerHTML=`<button data-k="all" aria-pressed="${!on.length}">Wszystkie</button>`+Object.keys(F).map(k=>`<button data-k="${k}" aria-pressed="${on.includes(k)}">${mark(k)}${F[k][0]}</button>`).join('');
  $('flab').textContent=on.length?on.map(k=>F[k][0]).join(', '):'Wszystkie frakcje';
  const f=ev.find(e=>e.n>=from()),c=ev.length,sel8=names({k:on});
  $('sum').hidden=!on.length;$('sum').textContent=on.length?`${cap(sel8)}: ${c} ${c===1?'odbiór':c%10>1&&c%10<5&&(c<10||c>20)?'odbiory':'odbiorów'} w roku. ${f?`Najbliższy ${ACC[wd(f.n)]}, ${f.d} ${GEN[f.m-1]} (${inDays(f.n-t)}).`:'W tym roku już żadnego.'}`:'';
- $('scope').textContent=on.length?`Plik obejmie tylko: ${sel8}.`:'Plik obejmie wszystkie frakcje.';
  const past=MON.filter((_,i)=>old(i+1)&&ev.some(e=>e.m===i+1)).length;
  $('past').hidden=!past;$('past').setAttribute('aria-expanded',showPast);$('past').textContent=showPast?'Ukryj minione miesiące':`Pokaż minione miesiące (${past})`;
  $('year').innerHTML=MON.map((name,i)=>{
@@ -210,11 +209,11 @@ function makeIcs(){
  // łamanie linii co 75 bajtów według RFC 5545
  const fold=l=>{let o='',c=0;for(const ch of l){const b=new TextEncoder().encode(ch).length;if(c+b>73){o+='\r\n ';c=1}o+=ch;c+=b}return o};
  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Odbior odpadow 2027//PL','CALSCALE:GREGORIAN','X-WR-CALNAME:Odbiór odpadów 2027','BEGIN:VTIMEZONE','TZID:Europe/Warsaw','BEGIN:DAYLIGHT','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','TZNAME:CEST','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','TZNAME:CET','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','END:STANDARD','END:VTIMEZONE'];
- for(const e of shown()){if(e.n<today())continue;const[y,m,d]=parts(e.n+sh),dt=`${y}${p(m)}${p(d)}T${p(hr)}`;
+ for(const e of ALL){if(e.n<today())continue;const[y,m,d]=parts(e.n+sh),dt=`${y}${p(m)}${p(d)}T${p(hr)}`;
   L.push('BEGIN:VEVENT',`UID:odpady-2027${p(e.m)}${p(e.d)}@harmonogram`,`DTSTAMP:${stamp}`,`DTSTART;TZID=Europe/Warsaw:${dt}0000`,`DTEND;TZID=Europe/Warsaw:${dt}1500`,`SUMMARY:${esc('Wystaw odpady: '+names(e))}`,`DESCRIPTION:${esc(`Odbiór: ${DAY[wd(e.n)]}, ${e.d} ${GEN[e.m-1]}, od 7:00.`)}`,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Wystaw odpady','TRIGGER:PT0M','END:VALARM','END:VEVENT')}
  L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n'}
 $('ics').onclick=()=>{
- if(!shown().some(e=>e.n>=today())){$('msg').textContent='W tym roku nie ma już takich odbiorów.';return}
+ if(!ALL.some(e=>e.n>=today())){$('msg').textContent='W 2027 nie ma już żadnych odbiorów.';return}
  const data=makeIcs(),filename='odpady-2027.ics';
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);
   $('msg').textContent='Gotowe. Otwórz plik odpady-2027.ics, aby dodać wpisy.'}
