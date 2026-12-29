@@ -44,7 +44,7 @@ header .in{position:relative}
 #gap,#done{font-size:15px;color:#d5e8df;margin-top:10px}#gap{font-weight:600;color:var(--sun)}
 #each{background:var(--fill)}#eachl{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:14px}
 #eachl li{display:grid;grid-template-columns:14px 1fr auto;gap:0 10px;align-items:center;align-content:center;border-top:1px solid var(--line);padding:9px 0;min-height:64px;line-height:1.35}
-#eachl b{font-weight:500}#eachl span{text-align:right;font-weight:600}#eachl small{display:block;font-weight:400;font-size:14px;color:var(--soft)}#eachl li:has(em) span{grid-row:1/3;grid-column:3}#eachl li:has(em) i{grid-row:1/3}#eachl em{grid-column:2;grid-row:2;font-style:normal;font-size:14px;color:var(--soft)}
+#eachl b{font-weight:500}#eachl span{text-align:right;font-weight:600}#eachl small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
 #past{border:1.5px solid var(--line);background:none;padding:6px 14px;margin-top:20px;font-weight:500}
 #sum{font-size:20px;font-weight:500;margin-top:20px}
 .bar [aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
@@ -165,7 +165,7 @@ const far=(e,n)=>{const d=`${e.d} ${GEN[e.m-1]}`,[a,b]=n<=14?[cap(inDays(n)),`${
 function when(){
  const t=today(),a=Object.keys(F).map(k=>({k,e:ALL.find(e=>e.n>=from()&&e.k.includes(k))})).sort((x,y)=>(x.e?.n??1e9)-(y.e?.n??1e9));
  $('each').hidden=!a[0].e;
- $('eachl').innerHTML=a.map(({k,e})=>{const g=e?after(k,e.n):'';return`<li>${mark(k)}<b>${F[k][0]}</b><span>${e?far(e,e.n-t):'<small>już nie w 2027</small>'}</span>${g?`<em>${cap(g)}</em>`:''}</li>`}).join('');
+ $('eachl').innerHTML=a.map(({k,e})=>{const g=e?after(k,e.n):'';return`<li>${mark(k)}<b>${F[k][0]}</b><span>${e?far(e,e.n-t):'<small>już nie w 2027</small>'}${g?`<small>${g}</small>`:''}</span></li>`}).join('');
 }
 function hero(){
  const t=today(),e=ALL.find(e=>e.n>=from()),now=hour()>=15&&ALL.find(e=>e.n===t);
