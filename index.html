@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <title>Odbiór odpadów 2027</title>
-<meta name="description" content="Kiedy wystawić odpady: gmina Łochów, rejon II (Barchów, Kaliska, Pogorzelec). Najbliższy odbiór, kalendarz na 2027 rok i przypomnienia do telefonu.">
+<meta name="description" content="Kiedy wystawić odpady: gmina Łochów, rejon II (Barchów, Kaliska, Pogorzelec). Najbliższy odbiór i kalendarz na 2027 rok.">
 <link rel="canonical" href="https://piotrkocjan.github.io/harmonogram-odpadow/">
 <meta property="og:type" content="website"><meta property="og:locale" content="pl_PL">
-<meta property="og:title" content="Odbiór odpadów 2027"><meta property="og:description" content="Barchów, Kaliska, Pogorzelec: najbliższy odbiór, kalendarz i przypomnienia.">
+<meta property="og:title" content="Odbiór odpadów 2027"><meta property="og:description" content="Barchów, Kaliska, Pogorzelec: najbliższy odbiór i kalendarz.">
 <meta property="og:url" content="https://piotrkocjan.github.io/harmonogram-odpadow/"><meta property="og:image" content="https://piotrkocjan.github.io/harmonogram-odpadow/podglad.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="ikona-192.png"><link rel="apple-touch-icon" href="ikona-180.png"><link rel="manifest" href="manifest.webmanifest">
@@ -20,7 +20,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
 h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;font-weight:700;text-wrap:balance}
 h2{font-size:36px}h3{font-size:25px}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
-button,select{font:inherit;font-size:16px;color:inherit;min-height:44px;border-radius:8px}
+button{font:inherit;font-size:16px;color:inherit;min-height:44px;border-radius:8px}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #11231e}
 [hidden]{display:none!important}
 header{background:var(--deep);color:#fff;position:relative;overflow:hidden;padding-bottom:0!important}
@@ -69,13 +69,7 @@ i.m{display:inline-block;width:14px;height:14px;border-radius:4px;flex:none;box-
 .grid div div{display:flex}.dots{display:flex;gap:2px}.dots i.m{width:10px;height:10px;border-radius:3px}
 #tip{position:fixed;inset:auto;margin:0;border:0;border-radius:10px;padding:10px 14px;background:var(--ink);color:var(--bg);font-size:15px;line-height:1.4;box-shadow:0 6px 20px #0006;width:max-content;max-width:min(260px,calc(100vw - 16px))}
 #tip b{display:block;margin-bottom:4px}#tip span{display:flex;align-items:center;gap:8px}
-.cal{background:var(--deep);color:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;align-items:center}
-.cal p{margin-top:10px;max-width:34em}
-.cal label{display:block;font-weight:500;margin-bottom:6px}
-.cal select{width:100%;background:#fff;color:#11231e;border:0;padding:0 12px}
-.go{background:var(--sun);color:#11231e;border:0;font-weight:600;padding:10px 20px;margin-top:12px;width:100%}
-#msg{min-height:26px;font-size:16px}
 .note{color:var(--soft);font-size:15px;margin-top:16px;max-width:68ch}
 footer{background:var(--fill)}footer .two{align-items:start}
 #src{margin-top:24px;font-size:16px}footer #src a{font:inherit;font-weight:600;white-space:normal}
@@ -108,10 +102,6 @@ footer a{color:inherit;font:700 32px "Barlow Condensed",sans-serif;white-space:n
 <div id="year"></div>
 <p class="note">Odbiory zwykle wypadają we wtorek.<span id="oddnote"> Przy innych dniach skrót dnia tygodnia ma żółte tło.</span></p>
 </div></section>
-<section class="band cal"><div class="in two"><div><h2>Niech telefon pamięta za Ciebie</h2>
-<p>Pobierz plik i otwórz go na telefonie albo zaimportuj w Kalendarzu Google. Dostaniesz wpis na każdy odbiór, dla wszystkich frakcji.</p></div>
-<div><label for="rem">Kiedy przypomnieć</label><select id="rem"><option value="-1,18">Dzień wcześniej o 18:00</option><option value="-1,20" selected>Dzień wcześniej o 20:00</option><option value="-1,21">Dzień wcześniej o 21:00</option><option value="0,6">W dniu odbioru o 6:00</option></select>
-<button class="go" id="ics">Pobierz przypomnienia</button><p id="msg" role="status"></p></div></div></section>
 </main>
 <footer class="band"><div class="in"><h2>Nie odebrali? Zadzwoń</h2><div class="two" style="margin-top:18px">
 <div><a href="tel:+48296424066">29 642-40-66</a><p>Zmieszane, segregowane, wielkogabaryty, elektroodpady, opony. RDF, oddział Wyszków.</p></div>
@@ -133,14 +123,14 @@ const ACC='w niedzielę|w poniedziałek|we wtorek|w środę|w czwartek|w piątek
 const SH='nd pn wt śr czw pt sob'.split(' ');
 const HOL=['1-1','1-6','3-28','3-29','5-1','5-3','5-16','5-27','8-15','11-1','11-11','12-24','12-25','12-26'];
 // Dni jako numery kalendarzowe (bez strefy), żeby data nigdy się nie przesunęła
-const num=(m,d)=>Date.UTC(2027,m-1,d)/864e5, wd=n=>new Date(n*864e5).getUTCDay(), parts=n=>{const x=new Date(n*864e5);return[x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate()]};
+const num=(m,d)=>Date.UTC(2027,m-1,d)/864e5, wd=n=>new Date(n*864e5).getUTCDay();
 const today=()=>{const t=new Date;return Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5};
 const hour=()=>new Date().getHours();
 // Od 15:00 w dniu odbioru góra strony przechodzi do kolejnego terminu
 const from=()=>today()+(hour()>=15?1:0);
 const ALL=PLAN.split('|').flatMap(s=>{const[m,r]=s.split(':');return r.split(' ').map(x=>{const[,d,k]=x.match(/(\d+)(\w+)/);return{m:+m,d:+d,k:[...k],n:num(+m,+d)}})});
 let on=[],showPast=false;
-let S={view:'list',rem:'-1,20'};
+let S={view:'list'};
 try{S={...S,...JSON.parse(localStorage.getItem('odpady2027')||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem('odpady2027',JSON.stringify(S))}catch{}};
 // on = wybrana frakcja (najwyżej jedna), pusta lista oznacza wszystkie; celowo niezapisywane między wizytami
@@ -204,20 +194,6 @@ function year(){
   return h+'</section>'}).join('');
 }
 
-function makeIcs(){
- const[sh,hr]=S.rem.split(',').map(Number),p=x=>String(x).padStart(2,'0'),esc=s=>s.replace(/,/g,'\\,'),stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
- // łamanie linii co 75 bajtów według RFC 5545
- const fold=l=>{let o='',c=0;for(const ch of l){const b=new TextEncoder().encode(ch).length;if(c+b>73){o+='\r\n ';c=1}o+=ch;c+=b}return o};
- const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Odbior odpadow 2027//PL','CALSCALE:GREGORIAN','X-WR-CALNAME:Odbiór odpadów 2027','BEGIN:VTIMEZONE','TZID:Europe/Warsaw','BEGIN:DAYLIGHT','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','TZNAME:CEST','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','TZNAME:CET','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','END:STANDARD','END:VTIMEZONE'];
- for(const e of ALL){if(e.n<today())continue;const[y,m,d]=parts(e.n+sh),dt=`${y}${p(m)}${p(d)}T${p(hr)}`;
-  L.push('BEGIN:VEVENT',`UID:odpady-2027${p(e.m)}${p(e.d)}@harmonogram`,`DTSTAMP:${stamp}`,`DTSTART;TZID=Europe/Warsaw:${dt}0000`,`DTEND;TZID=Europe/Warsaw:${dt}1500`,`SUMMARY:${esc('Wystaw odpady: '+names(e))}`,`DESCRIPTION:${esc(`Odbiór: ${DAY[wd(e.n)]}, ${e.d} ${GEN[e.m-1]}, od 7:00.`)}`,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Wystaw odpady','TRIGGER:PT0M','END:VALARM','END:VEVENT')}
- L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n'}
-$('ics').onclick=()=>{
- if(!ALL.some(e=>e.n>=today())){$('msg').textContent='W 2027 nie ma już żadnych odbiorów.';return}
- const data=makeIcs(),filename='odpady-2027.ics';
- try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);
-  $('msg').textContent='Gotowe. Otwórz plik odpady-2027.ics, aby dodać wpisy.'}
- catch{$('msg').textContent='Plik nie został zapisany. Spróbuj ponownie.'}};
 const all=()=>{hero();when();year()};
 $('past').onclick=()=>{showPast=!showPast;year()};
 const menu=o=>$('fbtn').setAttribute('aria-expanded',o);
@@ -245,7 +221,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 document.addEventListener('pointerdown',e=>{if(!day(e)&&!tip.contains(e.target))hide()});
 addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
 $('v-list').onclick=()=>{S.view='list';save();year()};$('v-cal').onclick=()=>{S.view='cal';save();year()};
-$('rem').value=S.rem;$('rem').onchange=e=>{S.rem=e.target.value;save()};
 const tree=(x,h,b)=>`<path d="M${x} ${b-h}l${h*.16} ${h*.36}h-${h*.07}l${h*.15} ${h*.32}h-${h*.08}l${h*.15} ${h*.32}h-${h*.62}l${h*.15}-${h*.32}h-${h*.08}l${h*.15}-${h*.32}h-${h*.07}z"/>`;
 $('far').innerHTML=Array.from({length:26},(_,i)=>tree(i*49,85+(i*37%5)*17,245)).join('');
 $('near').innerHTML=Array.from({length:17},(_,i)=>tree(i*77+20,60+(i*53%7)*11,245)).join('');
